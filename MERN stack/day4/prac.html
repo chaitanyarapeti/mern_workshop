@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>day1</title>
+  <link rel="stylesheet" href="day1.css">
+</head>
+<body>
+  <div class="day">
+    <div class="day1">
+      <form id="userform">
+        <h2>Registration Form</h2>
+        <label for="fullname">Fullname:</label>
+        <input type="text" id="fullname" name="fullname" required><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password"><br>
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob"><br>
+
+        <div class="day2">
+          <label>Gender:</label><br>
+          <input type="radio" id="male" name="gender" value="male">
+          <label for="male">Male</label><br>
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label><br>
+          <input type="radio" id="other" name="gender" value="other">
+          <label for="other">Other</label><br>
+        </div><br>
+
+        <label for="department">Department:</label>
+        <select id="department" name="department">
+          <option value="">--Select--</option>
+          <option value="cse">Computer Science</option>
+          <option value="ece">Electronics</option>
+          <option value="eee">Electrical</option>
+          <option value="mech">Mechanical</option>
+          <option value="civil">Civil</option>
+        </select><br>
+
+        <label>Skills:</label>
+        <input type="checkbox" id="html" name="skills" value="HTML">
+        <label for="html">HTML</label>
+        <input type="checkbox" id="css" name="skills" value="CSS">
+        <label for="css">CSS</label><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+      </form>
+    </div>
+  </div>
+
+  <table class="table" id="usertable">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Password</th>
+      <th>DOB</th>
+      <th>Gender</th>
+      <th>Department</th>
+      <th>Skills</th>
+    </tr>
+  </table>
+
+  <script>
+    const form = document.getElementById("userform");
+    const table = document.getElementById("usertable");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("fullname").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const dob = document.getElementById("dob").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value || "";
+      const department = document.getElementById("department").value;
+      const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked'))
+                          .map(s => s.value)
+                          .join(", ");
+
+      const newRow = table.insertRow();
+      newRow.insertCell(0).textContent = name;
+      newRow.insertCell(1).textContent = email;
+      newRow.insertCell(2).textContent = password;
+      newRow.insertCell(3).textContent = dob;
+      newRow.insertCell(4).textContent = gender;
+      newRow.insertCell(5).textContent = department;
+      newRow.insertCell(6).textContent = skills;
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>

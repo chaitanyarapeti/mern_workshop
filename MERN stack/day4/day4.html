@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="day4.css">
+</head>
+<body>
+<!-- <button onclick="changebackgroundcolor()">click me</button> -->
+<!-- <script>
+  function changebackgroundcolor(){
+    document.body.style.backgroundColor="red"
+  }
+</script> -->
+<!-- <button onclick="randomcolor()">click me</button>
+<script>
+  function randomcolor(){
+    document.body.style.backgroundColor= `rgb(${Math.floor(Math.random() * 255)} ,${Math.floor(Math.random() * 255)},${Math.floor(Math.random() * 255)} )`
+  }
+</script> -->
+<button id="startbtn">start</button>
+<button id="stopbtn">stop</button>
+<script>
+  const btn=document.querySelector("button")
+  function random(max){
+    return Math.floor(Math.random()*max);
+
+  }
+  function changebackgroundcolor(){
+    const r=random(255);
+    const b=random(255);
+    const g=random(255);
+    document.body.style.backgroundColor="rgb("+r+","+g+","+b+")";
+  }
+  startbtn.addEventListener("click",()=>{
+    document.addEventListener("mousemove",changebackgroundcolor);
+
+  });
+  stopbtn.addEventListener("click",()=>{
+    document.removeEventListener("mousemove",changebackgroundcolor);
+
+  });
+
+</script>
+
+  </body>
+</html>

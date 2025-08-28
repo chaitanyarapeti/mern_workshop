@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="counter.css">
+</head>
+<body>
+    <div class="name">
+        <div class="name1">
+            <h1>counter app</h1>
+            <p id="ptag"> 0</p>
+            <div class="name2"> 
+                <hr>
+                <div class="name3">
+                    <button onclick="add()">add</button>
+                    <button onclick="reset()">reset</button>
+                    <button onclick="remove()">remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let number=0;
+        let ptag = document.getElementById("ptag")
+        function add(){
+            number=number+1
+            ptag.innerHTML = number;
+        }
+        function reset(){
+            number=0
+            ptag.innerHTML=number;
+        }
+        function remove(){
+            number=number-1
+            ptag.innerHTML=number;
+        }
+    </script>
+</body>
+</html>
